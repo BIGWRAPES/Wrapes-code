@@ -11,6 +11,12 @@ const suggestions = [
   "Let's discuss a project",
 ]
 
+function openChat() {
+  open.value = true
+}
+
+defineExpose({ openChat })
+
 function useSuggestion(suggestion: string) {
   message.value = suggestion
   status.value = ''

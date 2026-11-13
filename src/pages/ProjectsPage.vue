@@ -21,8 +21,14 @@ const projects = [
     technologies: ['JavaScript', 'Tailwind CSS'],
     status: 'Learning concept',
   },
+  {
+    title: `School Result Portal`,
+    description: `A School Result Portal for managing and displaying student academic results.`,
+    technologies: ['Vue 3', 'JavaScript', 'Node.js', 'Express', 'Supabase'],
+    status: ' Marketing Of the Software is in progress',
+  }
 ]
-const skills = ['Vue 3', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Supabase', 'React Native', 'Expo']
+const skills = ['Vue 3', 'TypeScript', 'JavaScript', `Express`, 'Node.js', 'HTML', 'CSS', 'Tailwind CSS', 'Supabase', 'React Native', 'Expo']
 </script>
 
 <template>

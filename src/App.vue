@@ -8,6 +8,7 @@ import ChatWidget from './components/ChatWidget.vue'
 import { routeFromPathname, routeHref } from './utils/routes'
 
 const currentPath = ref(routeFromPathname(window.location.pathname))
+const chatWidget = ref<InstanceType<typeof ChatWidget> | null>(null)
 const titles: Record<string, string> = {
   '/': 'About',
   '/projects': 'Projects',
@@ -28,6 +29,10 @@ function updateMetadata(path: string) {
 function onPopState() {
   currentPath.value = routeFromPathname(window.location.pathname)
   updateMetadata(currentPath.value)
+}
+
+function openChat() {
+  chatWidget.value?.openChat()
 }
 
 function onNavigate(event: MouseEvent) {
@@ -56,7 +61,7 @@ onUnmounted(() => {
 <template>
   <div class="min-h-screen bg-zinc-950 text-zinc-100">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <Navbar :current-path="currentPath" />
+    <Navbar :current-path="currentPath" @open-chat="openChat" />
     <main id="main-content" tabindex="-1">
       <AboutPage v-if="currentPath === '/'" />
       <ProjectsPage v-else-if="currentPath === '/projects'" />
@@ -66,6 +71,6 @@ onUnmounted(() => {
     <footer class="border-t border-white/10 px-6 py-7 text-center text-sm text-zinc-500">
       © {{ new Date().getFullYear() }} Wraps Code   · Built with Creativity.
     </footer>
-    <ChatWidget />
+    <ChatWidget ref="chatWidget" />
   </div>
 </template>

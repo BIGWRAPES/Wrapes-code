@@ -3,7 +3,11 @@ import { ref } from 'vue'
 import { transparentLogo } from '../utils/logo'
 import { routeHref } from '../utils/routes'
 
+
 defineProps<{ currentPath: string }>()
+const emit = defineEmits<{
+  (event: 'open-chat'): void
+}>()
 
 const menuOpen = ref(false)
 const resumeDialog = ref<HTMLDialogElement | null>(null)
@@ -17,11 +21,17 @@ const links = [
 const resumeHref = `${import.meta.env.BASE_URL}resume.pdf`
 
 function openResumeDialog() {
+  menuOpen.value = false
   resumeDialog.value?.showModal()
 }
 
 function closeResumeDialog() {
   resumeDialog.value?.close()
+}
+
+function openTalkChat() {
+  menuOpen.value = false
+  emit('open-chat')
 }
 </script>
 
@@ -42,10 +52,10 @@ function closeResumeDialog() {
           :aria-current="currentPath === link.path ? 'page' : undefined"
         >
           {{ link.label }}
-          <span v-if="currentPath === link.href" class="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          <span v-if="currentPath === link.path" class="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
         </a>
         <button type="button" class="rounded-lg border border-emerald-400/40 px-4 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300" @click="openResumeDialog">Resume</button>
-        <a :href="routeHref('/contact')" class="rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">Let's talk</a>
+        <button type="button" class="rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300" @click="openTalkChat">Let's talk</button>
       </div>
       <button type="button" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-zinc-200 md:hidden" :aria-expanded="menuOpen" aria-controls="mobile-menu" @click="menuOpen = !menuOpen">
         <span class="sr-only">{{ menuOpen ? 'Close' : 'Open' }} navigation menu</span>
@@ -64,6 +74,7 @@ function closeResumeDialog() {
           @click="menuOpen = false"
         >{{ link.label }}</a>
         <button type="button" class="rounded-lg border-l-2 border-transparent px-3 py-3 text-left text-sm text-emerald-200 transition hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400" @click="openResumeDialog">Resume</button>
+        <button type="button" class="rounded-lg border-l-2 border-transparent px-3 py-3 text-left text-sm text-emerald-200 transition hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400" @click="openTalkChat">Let's talk</button>
       </div>
     </div>
     <dialog
