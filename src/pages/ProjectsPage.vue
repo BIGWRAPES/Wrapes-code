@@ -22,10 +22,17 @@ const projects = [
     status: 'Learning concept',
   },
   {
-    title: `School Result Portal`,
-    description: `A School Result Portal for managing and displaying student academic results.`,
+    title: 'School Result Portal',
+    description: 'A school result portal for managing and displaying student academic results.',
     technologies: ['Vue 3', 'JavaScript', 'Node.js', 'Express', 'Supabase'],
-    status: ' Marketing Of the Software is in progress',
+    status: 'Marketing of the software is in progress',
+  },
+  {
+    title: 'SENTINEL 2 co PROGRAMMER SWITCHER-X',
+    description: 'A Linux-based software currently being developed as a cross-platform desktop application.',
+    technologies: ['JavaScript', 'TypeScript', 'Vue 3', 'Python', 'C#', 'HTML'],
+    status: 'Currently in testing',
+    link: 'https://github.com/BIGWRAPES/sentinel-2'
   }
 ]
 const skills = ['Vue 3', 'TypeScript', 'JavaScript', `Express`, 'Node.js', 'HTML', 'CSS', 'Tailwind CSS', 'Supabase', 'React Native', 'Expo']
